@@ -8,10 +8,11 @@ This is the interface layer and if you haven't guessed by now from it's name the
 * Holds an instance of the service interface
 * Defines the details that show up in the swagger document page
 * Modifies the returned responses into ActionResults for the client
-* Controls the return message so even though the service may return other errors the client will only see one type
+* Controls the return message so even though the service may return other errors the client will only see specific types
+* If an unhanded error does occur then a 500 error will return (no added detail for now)
 
 ## BowlingService.cs (Called through the interface IBowlingService.cs)
-This is the business layer and is interacted with through it's interface. All of the saving of data, calculations, and filtering is done within this class for each function. The plan is to eventually add some logging but to start it's best when creating an API to control the returned messages. If an unhanded error does occur then a 500 error will return (no added detail for now). 
+This is the business layer and is interacted with through it's interface. All of the saving of data, calculations, and filtering is done within this class for each function. The plan is to eventually add some logging but to start it's best when creating an API to control the returned messages. 
 
 ## FrameScore.cs and TotalScore.cs
 These are the model classes and the data layer of the application. FrameScore model is used by the service to track the entire scoring of the game and when returning the frames for the ScoreByFrame function. TotalScore is used to return the total score results for the ScoreTotal function. 
